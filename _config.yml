@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Sebastian Janampa / Personal Website"
+title                    : "Sebastian Janampa"
 title_separator          : "-"
 name                     : &name "Sebastian Janampa"
-description              : &description "My personal website"
+description              : &description "Sebastian Janampa is a PhD student at the University of New Mexico who builds fast transformer models that find lines, cameras and people in images."
 url                      : https://sebastianjanampa.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "SebastianJanampa/SebastianJanampa.github.io"
@@ -32,7 +32,7 @@ author:
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?hl=es&user=7HDMTKIAAAAJ"
+  googlescholar    : "https://scholar.google.com/citations?user=7HDMTKIAAAAJ&hl=en"
   impactstory      : # URL
   orcid            : 
   semantic         : # URL
@@ -155,7 +155,6 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -185,6 +184,27 @@ exclude:
   - vendor
   - _portfolio
   - _posts
+  # Template leftovers: kept in the repository, not published
+  - CONTRIBUTING.md
+  - README.md
+  - files
+  - markdown_generator
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
+  - assets/css
+  - assets/fonts
+  - assets/js
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/sitemap.md
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/terms.md
 keep_files:
   - .git
   - .svn
@@ -215,8 +235,7 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
-    permalink: /:collection/:path/
+    output: false
   publications:
     output: true
     permalink: /:collection/:path/
@@ -255,10 +274,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: project
 
 
 # Sass/SCSS
@@ -276,7 +292,6 @@ timezone: Etc/UTC # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 # Plugins
 plugins:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap
@@ -285,7 +300,6 @@ plugins:
 
 # Mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap

@@ -1,0 +1,5 @@
+<ol class="pubs">
+  {% for p in include.papers %}
+  <li><span class="yr">{{ p.date | date: "%Y" }}</span><div><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if p.authors %}<br>{{ p.authors | replace: "Sebastian Janampa", "<b>Sebastian Janampa</b>" }}{% endif %}<br><em>{{ p.venue }}</em></div></li>
+  {% endfor %}
+</ol>

@@ -2,12 +2,10 @@
 title: "Teaching Assistant for Science Courses"
 collection: teaching
 type: "Undergraduate course"
-permalink: /teaching/utec_1
-venue: "Universidad de Ingenieria y Tecnologia, Department of Science"
+venue: "Universidad de Ingeniería y Tecnología, Department of Science"
 date: 2019-03-01
 location: "Lima, Peru"
+period: "March to July 2019"
 ---
 
-* Duties
-  *  Clear students' doubts during the exams.
-* Period: Mar 2019 - Jul 2019
+* Answered students' questions during exams.

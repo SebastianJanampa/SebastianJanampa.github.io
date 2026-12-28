@@ -1,0 +1,18 @@
+# Open-source software that is not a paper. Cards appear in this order, after the papers.
+- short: "DAM4SAMv2"
+  repo: DAM4SAMv2
+  topic: "Tools"
+  summary: "Track and segment several objects in a video. Pick boxes or points on any frame, then edit them as you go. Built on DAM4SAM."
+  command: "pip install git+https://github.com/SebastianJanampa/DAM4SAMv2"
+- short: "line-seg-eval"
+  repo: line_segment_eval
+  topic: "Tools"
+  summary: "A fast evaluator for line segment detection. It computes sAP, F1 and heatmap metrics with a C++ core."
+  command: "pip install line-seg-eval"
+- short: "Transformer Analysis"
+  repo: TransformerAnalysis
+  topic: "Tools"
+  summary: "See what DINOv3 looks at. Click a point in an image to view its attention map, or explore the feature maps."
+  picture: /images/projects/attention.jpg
+  picture_fit: contain
+  picture_alt: "A basket of vegetables above the attention map DINOv3 produces for one point in it"

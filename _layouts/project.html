@@ -1,0 +1,40 @@
+---
+layout: site
+---
+<article class="wrap project">
+  <header>
+    <p class="meta"><a href="{{ '/projects/' | relative_url }}">Projects</a> / {{ page.topic }}</p>
+    <h1>{{ page.short | default: page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    <div class="links big">{% include site/links.html p=page %}</div>
+  </header>
+  {% if page.figures %}
+  <div class="demos">
+    {% for fig in page.figures %}
+    <figure>
+      <div class="ba" style="aspect-ratio:{{ fig.w }}/{{ fig.h }}">
+        {% include site/figure.html fig=fig plain=true %}
+        <div class="after">{% include site/figure.html fig=fig %}</div>
+        <span class="bar" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="45" aria-label="Compare the photo with the model output">
+      </div>
+      <figcaption>{{ fig.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% elsif page.scene %}<div class="hero-shot" data-scene="{{ page.scene }}" role="img" aria-label="{{ page.picture_alt | escape }}"></div><p class="note">Illustration, not system output.</p>
+  {% elsif page.picture %}<div class="hero-shot {{ page.picture_fit }}"><img src="{{ page.picture | relative_url }}" alt="{{ page.picture_alt | escape }}"></div>{% endif %}
+  {% if page.numbers %}
+  <dl class="nums">{% for n in page.numbers %}<div><dt>{{ n.label }}</dt><dd>{{ n.value }}</dd></div>{% endfor %}</dl>
+  {% endif %}
+  <div class="prose">
+    <h2>About this work</h2>
+    {{ content }}
+    <h2>Publication</h2>
+    <p><strong>{{ page.title }}</strong><br>{% if page.authors %}{{ page.authors }}<br>{% endif %}<em>{{ page.venue }}</em></p>
+    {% if page.bibtex %}
+    <div class="bib"><button class="btn" type="button" data-copy>Copy BibTeX</button><pre tabindex="0">{{ page.bibtex | strip | escape }}</pre></div>
+    {% endif %}
+  </div>
+</article>
+{% if page.scene %}<script src="{{ '/assets/site/scene.js' | relative_url }}" defer></script>{% endif %}

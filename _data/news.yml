@@ -1,0 +1,22 @@
+# Newest first. The first item also appears on the home page.
+- date: "Dec 2026"
+  text: "Our paper on active speaker detection in crowded classrooms is on arXiv, with code and weights."
+  url: /publication/lrx-asd
+- date: "Sep 2026"
+  text: "DETRPose is published in the ECCV 2026 proceedings."
+  url: /publication/detrpose
+- date: "Jul 2026"
+  text: "DETRPose models are available on Hugging Face."
+  url: https://huggingface.co/collections/SebasJanampa/detrpose
+- date: "Mar 2026"
+  text: "Our work on inverting neural networks, accepted at SSIAI 2026, is on arXiv."
+  url: /publication/inverting-networks
+- date: "Oct 2025"
+  text: "Our paper on training small active speaker detection models is presented at Asilomar 2025."
+  url: /publication/asilomar2025
+- date: "Oct 2025"
+  text: "DAM4SAMv2 is released, for tracking several objects in video from boxes or points."
+  url: https://github.com/SebastianJanampa/DAM4SAMv2
+- date: "Sep 2025"
+  text: "LINEA is presented at ICIP 2025."
+  url: /publication/linea

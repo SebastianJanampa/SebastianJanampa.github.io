@@ -1,0 +1,5 @@
+{%- comment -%} A photo with the model's detections drawn over it. fig: name, w, h, alt {%- endcomment -%}
+<svg class="fig" viewBox="0 0 {{ include.fig.w }} {{ include.fig.h }}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ include.fig.alt | escape }}">
+  <image href="{{ '/images/projects/' | append: include.fig.name | append: '.jpg' | relative_url }}" width="{{ include.fig.w }}" height="{{ include.fig.h }}"/>
+  {%- unless include.plain %}<g class="ov">{% capture f %}figures/{{ include.fig.name }}.svg{% endcapture %}{% include {{ f }} %}</g>{% endunless -%}
+</svg>
