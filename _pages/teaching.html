@@ -1,12 +1,17 @@
 ---
-layout: archive
+layout: site
 title: "Teaching"
 permalink: /teaching/
-author_profile: true
+description: "Courses Sebastian Janampa has taught and mentored in the United States and Peru."
+redirect_from:
+  - /teaching/2014-spring-teaching-1/
+  - /teaching/2015-spring-teaching-1
+  - /teaching/utec_1
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign courses = site.teaching | sort: "date" | reverse %}
+<div class="wrap">
+  <h1>Teaching</h1>
+  <div class="teach">
+    {% for c in courses %}<article><p class="meta">{{ c.period }}<br>{{ c.location }}</p><div><h2>{{ c.title }}</h2><p class="meta">{{ c.venue }}</p>{{ c.content }}</div></article>{% endfor %}
+  </div>
+</div>

@@ -1,0 +1,6 @@
+{%- assign p = include.p -%}
+{%- if p.paperurl %}<a href="{{ p.paperurl }}">Paper</a>{% endif -%}
+{%- if p.demo %}<a href="{{ p.demo }}">Try the demo</a>{% endif -%}
+{%- if p.colab %}<a href="{{ p.colab }}">Colab</a>{% endif -%}
+{%- if p.repo %}<a href="https://github.com/SebastianJanampa/{{ p.repo }}">Code</a>{% endif -%}
+{%- if p.stars %}<span class="stars" data-repo="{{ p.repo }}" title="GitHub stars"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.5 3.5.8 4.9L8 12.2l-4.4 2.3.8-4.9L.9 6.1l4.9-.7z"/></svg><b>{{ p.stars }}</b><span class="sr"> GitHub stars</span></span>{% endif -%}

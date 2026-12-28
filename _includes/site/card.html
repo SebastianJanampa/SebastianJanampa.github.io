@@ -1,0 +1,14 @@
+{%- assign p = include.p -%}
+{%- if p.collection == "publications" -%}{%- assign href = p.url | relative_url -%}{%- else -%}{%- capture href -%}https://github.com/SebastianJanampa/{{ p.repo }}{%- endcapture -%}{%- endif -%}
+<article class="card{% if p.figures %} draws{% endif %}" data-topic="{{ p.topic | slugify }}">
+  {% if p.figures %}{% assign fig = p.figures[0] %}<div class="shot">{% include site/figure.html fig=fig %}</div>
+  {% elsif p.picture %}<div class="shot{% if p.picture_fit %} {{ p.picture_fit }}{% endif %}"><img src="{{ p.picture | relative_url }}" alt="{{ p.picture_alt | escape }}" loading="lazy"></div>
+  {% elsif p.scene %}<div class="shot" data-scene="{{ p.scene }}" role="img" aria-label="{{ p.picture_alt | escape }}"></div>
+  {% elsif p.command %}<div class="cmd"><code>{{ p.command }}</code></div>{% endif %}
+  <div class="body">
+    <h2><a href="{{ href }}">{{ p.short | default: p.title }}</a></h2>
+    <p>{{ p.summary }}</p>
+    <p class="tags"><span>{{ p.topic }}</span>{% if p.venue_short %}<span>{{ p.venue_short }}</span>{% endif %}</p>
+    <div class="links">{% include site/links.html p=p %}</div>
+  </div>
+</article>

@@ -1,34 +1,23 @@
 ---
-permalink: /
-title: "About me"
-author_profile: true
-redirect_from: 
-  - /about/
+layout: site
+title: "About"
+permalink: /about/
+description: "Sebastian Janampa is a PhD student in computer engineering at the University of New Mexico who works on transformers for computer vision."
+redirect_from:
   - /about.html
 ---
-
-Hi everyone,
-
-My name is Sebastian Janampa. I am a PhD student at the University of New Mexico (UNM) supervised by [Dr. Marios Pattichis](https://scholar.google.com/citations?user=QjpKRaAAAAAJ&hl). My research consists of reconstructing the 3D position of a specific group of students with respect to a reference from classroom videos. In addition to that, I am deeply passionate about transformers and their multiple applications, such as object detection, line segment detection, 2D and 3D human keypoints estimation, and camera calibration. My academic hobbies are reading recent published papers and reading their open-source code. 
-
-Apart from school, I love swimming, a sport that taught me a lot about discipline, consistency, self-judgment, and fair competition. I also enjoy dancing salsa (a Latin dance), which helped me develop my social skills and avoid nervousness.
-
-Education
-======
-* PhD of Science, Computer Engineering. The University of New Mexico (USA). 2023 - present
-* Master of Science, Computer Engineering. The University of New Mexico (USA). 2021 - 2023
-* Exchange Program, Electrical Engineering. Instituto Tecnologico de Buenos Aires (Argentina). 2021
-* Bachelor of Science, Bioengineering. Universidad de Ingenieria y Tecnologia (Peru). 2017 - 2021
-
-Skills
-======
-* Programming languages: Python (Pytorch, TensorFlow, Keras, OpenCV), MATLAB, C.
-* Languages: Spanish and English 
-  
-Honors
-======
-* NSF ESTRELLA project to integrate Python coding with middle-school mathematics.
-* Teaching Assistant at the University of New Mexico, 2022.
-* International Amigo Scholarship, USA, 2021.
-* 1st place in DemoDay UTEC: Best Scientific Initiation, Peru, 2019.
-* UTEC Scholarship, Peru, 2018.
+<div class="wrap about">
+  <div class="intro">
+    <img src="{{ '/images/profile_round.jpg' | relative_url }}" width="240" height="240" alt="Sebastian Janampa">
+    <div>
+      <h1>About me</h1>
+      <p class="lead">I am a PhD student in computer engineering at the University of New Mexico, supervised by <a href="https://scholar.google.com/citations?user=QjpKRaAAAAAJ&hl=en">Dr. Marios Pattichis</a>.</p>
+      <p>My research looks at videos of students working together in real classrooms: where each student is in 3D, and who is speaking. To get there I build fast transformer models that detect lines, calibrate cameras and estimate human poses. I enjoy reading new papers and the code behind them.</p>
+      <p>Outside the lab I swim, which taught me discipline and consistency, and I dance salsa, which taught me not to be nervous.</p>
+    </div>
+  </div>
+  <h2>From Lima to Albuquerque</h2>
+  <ol class="path">{% for p in site.data.path %}<li><b>{{ p.place }}</b>{{ p.what }}<span>{{ p.when }}</span></li>{% endfor %}</ol>
+  <h2 id="news">News</h2>
+  <dl class="news">{% for n in site.data.news %}<dt>{{ n.date }}</dt><dd><a href="{% if n.url contains '://' %}{{ n.url }}{% else %}{{ n.url | relative_url }}{% endif %}">{{ n.text }}</a></dd>{% endfor %}</dl>
+</div>
