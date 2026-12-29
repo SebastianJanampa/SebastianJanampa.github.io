@@ -14,6 +14,8 @@ paperurl: https://arxiv.org/abs/2612.11818
 repo: LRX-ASD
 picture: /images/projects/lrx-asd.png
 picture_fit: contain
+picture_w: 1327
+picture_h: 447
 picture_alt: "Diagram of LRX-ASD: a video encoder and an audio encoder feed a fusion module, a detector and a classifier"
 numbers:
   - value: "0.50 M"
