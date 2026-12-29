@@ -5,21 +5,28 @@ permalink: /
 ---
 <div class="wrap home">
   <div class="duo">
-    <img src="{{ '/images/profile_round.jpg' | relative_url }}" width="330" height="330" alt="Sebastian Janampa">
-    <div id="scene" tabindex="-1" role="img" aria-label="Illustration of a classroom"></div>
+    <img src="{{ '/images/profile_round.jpg' | relative_url }}" width="320" height="320" alt="Sebastian Janampa">
+    <button id="scene" class="needs-js" type="button" aria-label="Illustration of a classroom. Show the next view"></button>
   </div>
-  <div class="seg" role="group" aria-label="Choose what the computer sees">
+  <div class="tabs seg" role="group" aria-label="Choose what the computer sees">
     <button type="button" data-view="photo" aria-pressed="false">Photo</button>
     <button type="button" data-view="lines" aria-pressed="false">Lines</button>
     <button type="button" data-view="camera" aria-pressed="false">Camera</button>
     <button type="button" data-view="pose" aria-pressed="true">Poses</button>
     <button type="button" data-view="3d" aria-pressed="false">3D</button>
   </div>
-  <p class="hint" id="hint" aria-live="polite">Finding people, as in <a href="{{ '/publication/detrpose' | relative_url }}">DETRPose</a></p>
+  {% comment %} One caption per view; scene.js shows the one that matches. {% endcomment %}
+  <p class="hint" id="hint" aria-live="polite">
+    <span data-for="photo" hidden>What the camera records</span>
+    <span data-for="lines" hidden>Finding lines, as in <a href="{{ '/publication/linea' | relative_url }}">LINEA</a> and <a href="{{ '/publication/dtlsd' | relative_url }}">DT-LSD</a></span>
+    <span data-for="camera" hidden>Finding the horizon, as in <a href="{{ '/publication/sofi' | relative_url }}">SOFI</a></span>
+    <span data-for="pose">Finding people, as in <a href="{{ '/publication/detrpose' | relative_url }}">DETRPose</a></span>
+    <span data-for="3d" hidden>Placing people in 3D, as in <a href="{{ '/publication/asilomar2024' | relative_url }}">my classroom work</a>. Drag to turn, or use the arrow keys.</span>
+  </p>
   <h1>Hi, I am Sebastian</h1>
   <p class="lead">I am a PhD student at the University of New Mexico. I teach computers to understand a room from a photo: its lines, its camera and its people.</p>
-  <div class="row"><a class="btn fill" href="{{ '/projects/' | relative_url }}">See my projects</a><a class="btn" href="{{ '/cv/' | relative_url }}">View my CV</a></div>
+  <div class="row"><a class="btn" href="{{ '/projects/' | relative_url }}">See my projects</a><a class="go" href="{{ '/cv/' | relative_url }}">View my CV</a></div>
   {% assign n = site.data.news[0] %}
-  <p class="latest"><b>{{ n.date }}</b> <a href="{{ n.url | relative_url }}">{{ n.text }}</a></p>
+  <p class="latest">{{ n.date }} · <a href="{{ n.url | relative_url }}">{{ n.text }}</a></p>
 </div>
-<script src="{{ '/assets/site/scene.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site/scene.js' | relative_url }}" defer onerror="document.documentElement.classList.remove('js')"></script>

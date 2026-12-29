@@ -45,7 +45,11 @@
     const st = o.stand,
       f = [Math.sin(h), Math.cos(h)],
       r = [Math.cos(h), -Math.sin(h)];
-    const L = (fr, la, y) => [x + f[0] * fr + r[0] * la, y, z + f[1] * fr + r[1] * la];
+    const L = (fr, la, y) => [
+      x + f[0] * fr + r[0] * la,
+      y,
+      z + f[1] * fr + r[1] * la,
+    ];
     const b = st ? 0.42 : 0;
     const k = {
       nose: L(0.13, 0, 1.27 + b),
@@ -85,10 +89,32 @@
   }
   const T = { x0: -0.75, x1: 0.95, z0: 3.9, z1: 5, y: 0.74 };
   const PPL = [
-    person(1.2, 7.0, Math.PI + 0.25, { stand: 1, c: "#7b3f61", d: "#2c2a35", s: "#8d5a3b", hair: "#1d1512" }),
-    person(0.12, 5.42, Math.PI, { hand: 1, c: "#f3efe4", d: "#38506b", s: "#b97a50", hair: "#1a1412" }),
-    person(-1.12, 4.4, Math.PI / 2 + 0.1, { c: "#2f7d6d", d: "#2d2f3a", s: "#a5683f", hair: "#2b1a12" }),
-    person(1.34, 4.45, -Math.PI / 2 - 0.1, { c: "#c9512f", d: "#3a3f52", s: "#d09a70", hair: "#3a2415" }),
+    person(1.2, 7.0, Math.PI + 0.25, {
+      stand: 1,
+      c: "#7b3f61",
+      d: "#2c2a35",
+      s: "#8d5a3b",
+      hair: "#1d1512",
+    }),
+    person(0.12, 5.42, Math.PI, {
+      hand: 1,
+      c: "#f3efe4",
+      d: "#38506b",
+      s: "#b97a50",
+      hair: "#1a1412",
+    }),
+    person(-1.12, 4.4, Math.PI / 2 + 0.1, {
+      c: "#2f7d6d",
+      d: "#2d2f3a",
+      s: "#a5683f",
+      hair: "#2b1a12",
+    }),
+    person(1.34, 4.45, -Math.PI / 2 - 0.1, {
+      c: "#c9512f",
+      d: "#3a3f52",
+      s: "#d09a70",
+      hair: "#3a2415",
+    }),
   ];
   const BONES = [
     ["sL", "sR"],
@@ -227,7 +253,8 @@
             ...view,
           },
     );
-    const G = (P, f, x = "") => `<polygon points="${pts(c.poly(P))}" fill="${f}" ${x}/>`;
+    const G = (P, f, x = "") =>
+      `<polygon points="${pts(c.poly(P))}" fill="${f}" ${x}/>`;
     const ln = (a, b, s, sw, x = "") => {
       const q = c.poly([a, b], false);
       return q.length < 2
@@ -256,9 +283,13 @@
         ],
         "#fff",
       );
-      for (let x = -3; x <= 3; x++) o += ln([x, 0, 1], [x, 0, Z1], "#cfc8b4", 1.3 * k);
-      for (let z = 1; z <= 8; z++) o += ln([X0, 0, z], [X1, 0, z], "#cfc8b4", 1.3 * k);
-      o += [[...BOARD], W1, W2].map((P) => G(P, "none", `stroke="${BLUE}" stroke-width="${2 * k}"`)).join("");
+      for (let x = -3; x <= 3; x++)
+        o += ln([x, 0, 1], [x, 0, Z1], "#cfc8b4", 1.3 * k);
+      for (let z = 1; z <= 8; z++)
+        o += ln([X0, 0, z], [X1, 0, z], "#cfc8b4", 1.3 * k);
+      o += [[...BOARD], W1, W2]
+        .map((P) => G(P, "none", `stroke="${BLUE}" stroke-width="${2 * k}"`))
+        .join("");
       o += G(
         [
           [T.x0, 0, T.z0],
@@ -279,14 +310,28 @@
       o += nr
         .map((P) => {
           const g = P.k.hL.map((v, i) => (v + P.k.hR[i]) / 2);
-          return ln(cp, P.k.nose, RED, 1.6 * k, `stroke-dasharray="${5 * k} ${6 * k}" opacity=".55"`);
+          return ln(
+            cp,
+            P.k.nose,
+            RED,
+            1.6 * k,
+            `stroke-dasharray="${5 * k} ${6 * k}" opacity=".55"`,
+          );
         })
         .join("");
       o +=
-        G(top_, Y, `fill-opacity=".75" stroke="${INK}" stroke-width="${2 * k}"`) +
-        top_.map((p) => ln(p, [p[0], 0, p[2]], INK, 2 * k)).join("");
+        G(
+          top_,
+          Y,
+          `fill-opacity=".75" stroke="${INK}" stroke-width="${2 * k}"`,
+        ) + top_.map((p) => ln(p, [p[0], 0, p[2]], INK, 2 * k)).join("");
       o += nr.map((P) => skel(P, 4 * k, 4 * k)).join("");
-      o += fr.map((p, i) => ln(cp, p, INK, 2.4 * k) + ln(p, fr[(i + 1) % 4], INK, 2.4 * k)).join("");
+      o += fr
+        .map(
+          (p, i) =>
+            ln(cp, p, INK, 2.4 * k) + ln(p, fr[(i + 1) % 4], INK, 2.4 * k),
+        )
+        .join("");
       const q = c.p(cp);
       o +=
         `<circle cx="${q[0]}" cy="${q[1]}" r="${6 * k}" fill="${INK}"/>` +
@@ -326,7 +371,9 @@
       [2.6, 4.6],
       [5.2, 7.2],
     ]) {
-      o += G(rectL(W[0] - 0.08, W[1] + 0.08, 0.97, 2.48), "#fffaf0") + G(rectL(...W, 1.05, 2.4), "url(#sk)");
+      o +=
+        G(rectL(W[0] - 0.08, W[1] + 0.08, 0.97, 2.48), "#fffaf0") +
+        G(rectL(...W, 1.05, 2.4), "url(#sk)");
       const m = (W[0] + W[1]) / 2;
       o += G(rectL(m - 0.03, m + 0.03, 1.05, 2.4), "#fffaf0");
       o +=
@@ -350,7 +397,8 @@
         );
     }
     o += G(rectB(-1.8, 2.1, 0.95, 2.45), "#7a4c25") + G(BOARD, TEAL);
-    const ck = (a, b) => ln([a[0], a[1], Z1], [b[0], b[1], Z1], "#d8e8df", 1.8 * k);
+    const ck = (a, b) =>
+      ln([a[0], a[1], Z1], [b[0], b[1], Z1], "#d8e8df", 1.8 * k);
     o +=
       ck([-1.4, 1.3], [-0.5, 1.3]) +
       ck([-1.4, 1.3], [-1.4, 2.1]) +
@@ -359,10 +407,16 @@
       ck([-0.2, 1.85], [0.35, 1.85]) +
       ck([-0.2, 1.65], [0.45, 1.65]);
     o +=
-      G(rectR(5.22, 6.48, 0, 2.28), "#fffaf0") + G(DOOR, "#8a5429") + G(rectR(5.45, 5.6, 1, 1.05), "#f1d9a0");
+      G(rectR(5.22, 6.48, 0, 2.28), "#fffaf0") +
+      G(DOOR, "#8a5429") +
+      G(rectR(5.45, 5.6, 1, 1.05), "#f1d9a0");
     const sh = (x, z, a, b) =>
       G(
-        Array.from({ length: 20 }, (_, i) => [x + a * Math.cos(i / 3.18), 0.006, z + b * Math.sin(i / 3.18)]),
+        Array.from({ length: 20 }, (_, i) => [
+          x + a * Math.cos(i / 3.18),
+          0.006,
+          z + b * Math.sin(i / 3.18),
+        ]),
         "#7d5631",
         'opacity=".45"',
       );
@@ -393,7 +447,12 @@
         o += "";
         g +=
           ln([h[0], 0.42, h[2]], [h[0], 0.05, h[2]], "#6a6a6a", 0.05 * S) +
-          ln([h[0] - 0.18, 0.41, h[2]], [h[0] + 0.18, 0.41, h[2]], "#3b4a8c", 0.08 * S);
+          ln(
+            [h[0] - 0.18, 0.41, h[2]],
+            [h[0] + 0.18, 0.41, h[2]],
+            "#3b4a8c",
+            0.08 * S,
+          );
       }
       g += leg(far) + arm(far) + leg(nr);
       const t = ["sL", "sR", "hR", "hL"].map((n) => c.p(K[n]));
@@ -412,7 +471,11 @@
         }
       return g + arm(nr);
     };
-    o += sh(1.2, 7, 0.4, 0.2) + body(PPL[0]) + sh(0.1, 4.6, 1.5, 0.95) + body(PPL[1]);
+    o +=
+      sh(1.2, 7, 0.4, 0.2) +
+      body(PPL[0]) +
+      sh(0.1, 4.6, 1.5, 0.95) +
+      body(PPL[1]);
     const leg = (x, z) => ln([x, 0, z], [x, T.y, z], "#4a4a4a", 5 * k);
     o += leg(T.x0 + 0.08, T.z1 - 0.05) + leg(T.x1 - 0.08, T.z1 - 0.05);
     const front = body(PPL[2]) + body(PPL[3]);
@@ -491,34 +554,117 @@
     return wrap();
   }
 
+  // Everything below connects the pictures to the page: what a tap, a drag or a key does.
   const LAYER_MS = 1100,
     calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Static pictures of the scene on the projects pages
-  document.querySelectorAll("[data-scene]").forEach((el) => {
-    const r = el.getBoundingClientRect();
-    const w = 640,
-      h = Math.round(w * (r.height / r.width || 0.6));
-    el.innerHTML = scene({
-      w,
-      h,
-      layer: el.dataset.scene,
-      label: el.classList.contains("hero-shot"),
-      k: 0.8,
+  // A sideways drag turns a 3D picture. on() says whether it can turn right now.
+  const MOST = (85 * Math.PI) / 180, // as far as the room turns to either side
+    clamp = (v) => Math.max(-MOST, Math.min(MOST, v));
+  function turns(el, on, get, set) {
+    let grab = null,
+      dragged = false;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button || !on()) return; // the main button only
+      if (grab && grab.id !== e.pointerId) return (grab = null); // a second finger: a pinch, not a turn
+      grab = { id: e.pointerId, x: e.clientX, from: get(), moved: false };
+      el.setPointerCapture(e.pointerId);
     });
+    el.addEventListener("pointermove", (e) => {
+      if (!grab || grab.id !== e.pointerId) return;
+      if (!e.buttons && e.pointerType === "mouse") return (grab = null); // the release was missed
+      const dx = e.clientX - grab.x;
+      grab.moved ||= Math.abs(dx) > 4;
+      if (grab.moved) set(clamp(grab.from + dx / 160));
+    });
+    for (const end of ["pointerup", "pointercancel"])
+      el.addEventListener(end, () => {
+        dragged = !!grab && grab.moved;
+        grab = null;
+      });
+    // The click that ends a drag is not a tap. A press from the keyboard (detail 0) always counts.
+    el.addEventListener("click", (e) => {
+      if (dragged && e.detail) e.stopImmediatePropagation();
+      dragged = false;
+    });
+  }
+  // Pictures of the scene on the projects pages. The large 3D one can be turned: by dragging it,
+  // or with the arrow keys through a slider that lies over it (the same idea as the input / output pictures).
+  document.querySelectorAll("[data-scene]").forEach((el) => {
+    const r = el.getBoundingClientRect(),
+      w = 640,
+      hero = el.classList.contains("hero-shot"),
+      h = Math.round(w * (r.height / r.width || (hero ? 9 / 16 : 3 / 4))), // a card hidden by the filter has no size yet
+      turnable = hero && el.dataset.scene === "3d",
+      pic = turnable ? el.appendChild(document.createElement("div")) : el;
+    let turn = -Math.PI / 4;
+    const draw = () => {
+      pic.innerHTML = scene({
+        w,
+        h,
+        layer: el.dataset.scene,
+        turn,
+        label: hero && el.getBoundingClientRect().width >= 480, // on a phone the words would be too small to read
+        k: 0.8,
+      });
+    };
+    draw();
+    if (hero) new ResizeObserver(() => draw()).observe(el); // the words come and go with the width, for example when a phone is turned
+    if (!turnable) return;
+    pic.style.height = "100%";
+    pic.setAttribute("role", "img");
+    pic.setAttribute("aria-label", el.getAttribute("aria-label"));
+    el.removeAttribute("role");
+    el.removeAttribute("aria-label");
+    el.classList.add("turn");
+    const range = el.appendChild(document.createElement("input"));
+    Object.assign(range, {
+      type: "range",
+      min: -85,
+      max: 85,
+      step: 5,
+      autocomplete: "off",
+    }); // or Back could put an old value into it
+    range.setAttribute("aria-label", "Turn the 3D classroom");
+    const tell = () => {
+      const deg = Math.round((turn * 180) / Math.PI);
+      range.value = deg;
+      range.setAttribute("aria-valuetext", `Turned ${deg} degrees`);
+    };
+    tell();
+    range.addEventListener("input", () => {
+      turn = (range.value * Math.PI) / 180;
+      draw();
+      range.setAttribute("aria-valuetext", `Turned ${range.value} degrees`);
+    });
+    // A press with the mouse puts the keyboard on the slider too, so the arrow keys work straight after a click or a drag
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button || e.pointerType === "touch") return;
+      e.preventDefault(); // or the press would take the focus away again
+      el.classList.add("pointer"); // no focus ring for the mouse
+      range.focus({ preventScroll: true });
+    });
+    range.addEventListener("keydown", () => el.classList.remove("pointer")); // the keyboard is in use: show the focus ring
+    range.addEventListener("blur", () => {
+      if (document.hasFocus()) el.classList.remove("pointer");
+    }); // not when it is the window that loses focus
+    turns(
+      el,
+      () => true,
+      () => turn,
+      (v) => {
+        turn = v;
+        draw();
+        tell();
+      },
+    );
   });
-  // Interactive circle on the home page
+  // The picture on the home page. The buttons under it choose a view, a press on the picture shows the next one,
+  // and the 3D view can be turned. The first view is shown finished; a view the visitor chooses draws itself once.
   const box = document.getElementById("scene");
   if (!box) return;
-  const hint = document.getElementById("hint"),
-    buttons = [...document.querySelectorAll("[data-view]")];
-  const HINT = {
-    photo: "What the camera records",
-    lines:
-      'Finding lines, as in <a href="/publication/linea">LINEA</a> and <a href="/publication/dtlsd">DT-LSD</a>',
-    camera: 'Finding the horizon, as in <a href="/publication/sofi">SOFI</a>',
-    pose: 'Finding people, as in <a href="/publication/detrpose">DETRPose</a>',
-    "3d": 'Placing people in 3D, as in <a href="/publication/asilomar2024">my classroom work</a>. Drag to turn.',
-  };
+  const hints = [...document.querySelectorAll("#hint [data-for]")],
+    buttons = [...document.querySelectorAll("[data-view]")],
+    views = buttons.map((b) => b.dataset.view);
   let layer = "pose",
     turn = -0.8,
     frame = 0;
@@ -534,75 +680,50 @@
       view: { f: 640, cx: 320 },
     });
   };
-  function show(name) {
+  function show(name, still) {
     layer = name;
     turn = -0.8;
-    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === name));
-    hint.innerHTML = HINT[name];
-    const is3d = name === "3d";
-    box.classList.toggle("turn", is3d);
-    box.tabIndex = is3d ? 0 : -1;
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.view === name),
+    );
+    hints.forEach((h) => (h.hidden = h.dataset.for !== name)); // the caption, with its link to the matching project
     cancelAnimationFrame(frame);
-    if (calm) {
-      draw(1);
-      return;
-    }
+    if (calm || still) return draw(1);
     let start;
     const step = (now) => {
       start ??= now;
       const t = Math.min(1, (now - start) / LAYER_MS);
-      if (is3d) turn = -0.8 - 0.35 * (1 - t) ** 2;
+      if (name === "3d") turn = -0.8 - 0.35 * (1 - t) ** 2;
       draw(t);
       if (t < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   }
-  // Show every view once, then stop. Any click or drag ends the tour.
-  let tour = 0;
-  const stop = () => {
-    clearTimeout(tour);
-  };
-  buttons.forEach((b) =>
-    b.addEventListener("click", () => {
-      stop();
-      show(b.dataset.view);
-    }),
+  turns(
+    box,
+    () => layer === "3d",
+    () => turn,
+    (v) => {
+      cancelAnimationFrame(frame);
+      turn = v;
+      draw(1);
+    },
   );
-  const clamp = (v) => Math.max(-1.5, Math.min(1.5, v));
-  let grab = null;
-  box.addEventListener("pointerdown", (e) => {
-    stop();
-    if (layer !== "3d") return;
-    cancelAnimationFrame(frame);
-    grab = { x: e.clientX, turn };
-    box.setPointerCapture(e.pointerId);
-  });
-  box.addEventListener("pointermove", (e) => {
-    if (!grab) return;
-    turn = clamp(grab.turn + (e.clientX - grab.x) / 160);
-    draw(1);
-  });
-  for (const n of ["pointerup", "pointercancel"])
-    box.addEventListener(n, () => {
-      grab = null;
+  // In the 3D view the left and right arrow keys turn the room, from the picture or from the buttons under it
+  for (const el of [box, buttons[0].parentElement])
+    el.addEventListener("keydown", (e) => {
+      const d = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+      if (!d || layer !== "3d") return;
+      e.preventDefault();
+      cancelAnimationFrame(frame);
+      turn = clamp(turn + d);
+      draw(1);
     });
-  box.addEventListener("keydown", (e) => {
-    const d = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
-    if (!d || layer !== "3d") return;
-    e.preventDefault();
-    stop();
-    turn = clamp(turn + d);
-    draw(1);
-  });
-  if (calm) {
-    show("pose");
-  } else {
-    const order = ["photo", "lines", "camera", "pose", "3d", "pose"];
-    let i = 0;
-    const next = () => {
-      show(order[i++]);
-      if (i < order.length) tour = setTimeout(next, i === 1 ? 1200 : 3200);
-    };
-    next();
-  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => show(b.dataset.view)),
+  );
+  box.addEventListener("click", () =>
+    show(views[(views.indexOf(layer) + 1) % views.length]),
+  );
+  show(layer, true);
 })();

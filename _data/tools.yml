@@ -13,6 +13,9 @@
   repo: TransformerAnalysis
   topic: "Tools"
   summary: "See what DINOv3 looks at. Click a point in an image to view its attention map, or explore the feature maps."
-  picture: /images/projects/attention.jpg
-  picture_fit: contain
-  picture_alt: "A basket of vegetables above the attention map DINOv3 produces for one point in it"
+  figures:
+    - name: attention
+      w: 583
+      h: 384
+      alt: "A basket of vegetables"
+      out: "The attention map DINOv3 produces for one point in it"

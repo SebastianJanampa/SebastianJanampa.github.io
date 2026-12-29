@@ -6,8 +6,8 @@ description: "Curriculum vitae of Sebastian Janampa, PhD student in computer eng
 redirect_from:
   - /resume
 ---
-<div class="wrap cv" markdown="1">
-<div class="cvhead"><h1>Curriculum vitae</h1><button class="btn" type="button" data-print>Print or save as PDF</button></div>
+<div class="wrap cv rows" markdown="1">
+<div class="cvhead"><h1>Curriculum vitae</h1><button class="btn line" type="button" data-print>Print or save as PDF</button></div>
 <p class="meta">{{ site.author.location }} | <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> | <a href="{{ site.url }}">sebastianjanampa.github.io</a> | <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a></p>
 
 ## Education

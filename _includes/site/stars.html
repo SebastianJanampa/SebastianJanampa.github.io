@@ -1,0 +1,2 @@
+{%- comment -%} GitHub stars of a project. site.js replaces the number when GitHub answers. {%- endcomment -%}
+{%- if include.p.stars %}<span class="stars" data-repo="{{ include.p.repo }}" title="GitHub stars"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.5 3.5.8 4.9L8 12.2l-4.4 2.3.8-4.9L.9 6.1l4.9-.7z"/></svg><b>{{ include.p.stars }}</b><span class="sr"> GitHub stars</span></span>{% endif -%}
