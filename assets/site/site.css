@@ -78,7 +78,7 @@ a {
 }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 32px; }
+.wrap { width: 100%; max-width: 69.4118rem; margin-inline: auto; padding-inline: 32px; }
 .lead { font-size: var(--large); line-height: 1.5; color: var(--muted); }
 .meta, .note, figcaption { font-size: var(--small); color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -110,7 +110,7 @@ html:not(.js) :is([data-copy], [data-print], [data-scene], .seg, .filter, .io, .
 /* The menu and every row of choices mark the current one the same way: ink text over an accent line */
 .top nav a, .tabs button { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer; }
 .tabs button { color: var(--muted); font-weight: 600; }
-.tabs button:hover, .tabs [aria-pressed="true"] { color: var(--ink); }
+.tabs [aria-pressed="true"] { color: var(--ink); }
 .top nav a::after, .tabs button::after { content: ""; position: absolute; inset: auto 12px 6px; border-top: 2px solid var(--accent); scale: 0 1; transition: scale .15s; }
 .top nav [aria-current]::after, .tabs [aria-pressed="true"]::after { scale: 1; }
 .theme { width: 44px; height: 44px; margin-right: -11px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
@@ -134,7 +134,7 @@ html:not(.js) :is([data-copy], [data-print], [data-scene], .seg, .filter, .io, .
 .home .lead { max-width: 620px; margin: 12px 0 24px; }
 .duo { display: flex; justify-content: center; margin-bottom: 8px; }
 .duo > * { width: min(320px, 46vw); height: min(320px, 46vw); border-radius: 50%; border: 2px solid var(--accent); padding: 4px; background: var(--bg); }
-#scene { margin-left: clamp(-32px, -4.5vw, -16px); cursor: pointer; touch-action: pan-y; transition: box-shadow .15s; }
+#scene { margin-left: clamp(-32px, -4.5vw, -16px); cursor: pointer; touch-action: pan-y pinch-zoom; transition: box-shadow .15s; }
 .seg { justify-content: center; }
 #scene svg { border-radius: 50%; }
 .hint { min-height: 24px; margin: 0 0 24px; font-size: var(--small); color: var(--muted); }
@@ -147,6 +147,7 @@ html:not(.js) :is([data-copy], [data-print], [data-scene], .seg, .filter, .io, .
 .card { position: relative; margin-bottom: 48px; break-inside: avoid; }
 .card:last-child { margin-bottom: 0; }
 .card[hidden] { display: none; }
+html:not(.js) .card[hidden] { display: block; } /* the filter is gone without JavaScript: show every card */
 .card:not(:has(.shot)) { padding-top: 16px; border-top: 1px solid var(--line); }
 .card .meta { display: flex; justify-content: space-between; gap: 12px; }
 .card h2 { margin: 2px 0 6px; }
@@ -165,7 +166,7 @@ html:not(.js) :is([data-copy], [data-print], [data-scene], .seg, .filter, .io, .
 .shot.contain { background: #fff; } /* a diagram drawn on white keeps its white */
 .cmd { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-left: 12px; border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--small); }
 .cmd code { flex: 1; padding-block: 12px; overflow-wrap: break-word; } /* a long address breaks after a slash */
-.cmd .quiet { min-width: 72px; padding: 0 12px; text-align: right; } /* wide enough for "Copied", so the command does not rewrap */
+.cmd .quiet { min-width: 5rem; padding: 0 12px; text-align: right; } /* wide enough for "Copied" and "Selected", so the command does not rewrap */
 code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 4px; font-size: var(--small); font-weight: 600; }
 .links a { padding-block: 11px; }
@@ -180,11 +181,11 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
 svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 .ov :is(path, line, polyline) { stroke-linecap: round; }
 .pt circle { fill: #fff; stroke-width: 1.2; }
-.ps path { stroke: var(--pose); }
+.ps { stroke: var(--pose); }
 .ps circle { fill: #fff; stroke: var(--red); stroke-width: 1; }
-.vt path { stroke-width: 2; }
+.vt { stroke-width: 2; }
 .hz { stroke: var(--red); stroke-width: 4.5; }
-.wait :is(.ov, .bar, .knob, .side) { visibility: hidden; } /* nothing is drawn over a photo that has not arrived yet */
+.wait :is(.ov, .bar, .knob, .side), .wait + .io { visibility: hidden; } /* nothing is drawn over a photo that has not arrived yet */
 .bar { position: absolute; inset-block: 0; left: var(--x, 0%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #0004; pointer-events: none; }
 .ba .ov, .ba .side, .bar, .knob { transition: clip-path var(--glide, .25s) ease-out, left var(--glide, .25s) ease-out; }
 .chip { display: inline-block; padding: 2px 8px; background: #000a; color: #fff; font-size: var(--small); font-weight: 600; line-height: 1.5; }
@@ -244,6 +245,10 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 /* The handle stays whole at both ends */
 .knob { position: absolute; top: 50%; left: clamp(22px, var(--x, 0%), 100% - 22px); width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; box-shadow: 0 0 0 1px #0004; pointer-events: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231c1a15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6 4 10l3.5 4M12.5 6l3.5 4-3.5 4'/%3E%3C/svg%3E") center / 20px no-repeat; }
 .drag :is(.ov, .side, .bar, .knob) { transition: none; } /* while it is dragged the divider sticks to the pointer */
+/* Where --x itself can be animated (class "one", set by site.js), it is, in place of the two properties that follow it */
+.one .demos { transition: --x var(--glide, .25s) ease-out; }
+.one .shot.ba { transition: --x .45s ease-in-out; }
+.one .demos.drag, .one .ba .ov, .one .ba .side, .one .bar, .one .knob { transition: none; }
 .held .knob { scale: .92; }
 /* A real slider lies over the picture for the keyboard and screen readers. Its focus ring is drawn on the picture and
    the handle, and only when the keyboard is in use (.pointer is set while the mouse is). */
@@ -254,10 +259,16 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 .thumbs img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-small); }
 .thumbs button:hover, .thumbs [aria-pressed="true"] { opacity: 1; }
 .thumbs [aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -6px; border-top: 2px solid var(--accent); }
-.hero-shot { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; }
-.hero-shot.contain { aspect-ratio: auto; padding: 16px; background: #fff; }
+.hero-shot { position: relative; border-radius: var(--radius); overflow: hidden; }
+.hero-shot[data-scene] { aspect-ratio: 16 / 9; }
+.hero-shot img { width: 100%; }
+.hero-shot.contain { padding: 16px; background: #fff; }
+.hero-shot:not(.contain) a:focus-visible { outline-offset: -2px; } /* the box would clip a ring drawn outside it */
+/* The illustration is no taller than the screen has room for either */
+.media:has(> [data-scene]) { width: min(100%, calc(var(--cap) * 16 / 9)); justify-self: end; }
 .hero-shot a { display: block; cursor: zoom-in; } /* a press opens the picture at full size */
-.hero-shot.turn { cursor: grab; touch-action: pan-y; }
+.hero-shot.contain a:focus-visible { outline-color: #1c1a15; } /* the tile is white in both themes */
+.hero-shot.turn { cursor: grab; touch-action: pan-y pinch-zoom; }
 .hero-shot.turn:active { cursor: grabbing; }
 .hero-shot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .hero-shot:not(.pointer):has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -289,6 +300,7 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 .news dd { margin: 0; }
 .teach { margin-top: 24px; }
 .teach article { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); padding: 24px 0; border-top: 1px solid var(--line); }
+.teach article > .meta { padding-right: 32px; }
 .teach article > div { padding-right: max(0px, 100% - var(--measure)); }
 .teach ul { margin: 12px 0 0; padding-left: 20px; }
 .cv > :is(.cvhead, .meta) { grid-column: 1 / -1; padding-right: 0; }
@@ -296,17 +308,19 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 .cv ul { margin-bottom: 0; padding-left: 20px; }
 .cv li { margin-bottom: 8px; }
 
-@media (min-width: 901px) {
+@media (min-width: 56.3125em) {
+  .project:not(:has(.thumbs)) { --cap: max(60svh, 100svh - 14.5rem); } /* room for the caption */
   /* When the screen's height limits the picture, its column is only as wide as the picture and the text takes the rest,
      so the picture always ends at the right edge of the page */
   .js .project:has(> .demos) { grid-template-columns: minmax(var(--side), 1fr) min(100% - var(--side), calc(var(--cap) * var(--w) / var(--h))); }
 }
-@media (min-width: 761px) {
+@media (min-width: 47.5625em) {
   /* The topics wrap into lines of similar length, never leaving one alone on the last line */
   .filter { display: block; text-wrap: balance; }
   .filter button { display: inline-grid; vertical-align: top; }
 }
 @media (hover: hover) {
+  .tabs button:hover { color: var(--ink); }
   /* Under a mouse, everything that can be pressed answers before it is pressed */
   .top nav a:not([aria-current]):hover::after { scale: 1; border-color: var(--muted); }
   .theme:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
@@ -314,7 +328,7 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
   .io [aria-pressed="false"]:hover .chip { background: #000; }
   #scene:hover { box-shadow: 0 0 0 2px var(--accent); } /* the ring thickens */
 }
-@media (max-width: 980px) {
+@media (max-width: 61.25em) {
   /* The timeline runs down the page when four columns would be too narrow for its words */
   .path { grid-template-columns: 1fr; padding-left: 5px; }
   .rows > h2 + .path { padding-top: 24px; }
@@ -322,7 +336,8 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
   .path li::before { top: 8px; left: -5px; }
   .path li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 14px; bottom: -14px; width: 2px; background: var(--ink); } /* from one dot to the next */
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
+  .media:has(> [data-scene]) { justify-self: start; }
   /* One column: title, summary, links, then the picture, then the numbers */
   .project { grid-template-columns: minmax(0, 1fr); }
   .project > .media, .project > .aside { grid-column: 1; }
@@ -332,15 +347,17 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
   .aside > .nums, .plain .nums { order: 2; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; }
   .project > .prose { order: 3; }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .wrap { padding-inline: 18px; }
   .top { flex-wrap: wrap; min-height: 0; padding-block: 8px 12px; }
   .top nav { order: 3; width: 100%; margin-inline: -12px; }
   .seg button { padding: 0 9px; }
+  .seg button::after { inset-inline: 9px; }
   .hint { min-height: 3.2em; margin-bottom: 12px; } /* room for two lines, so the heading stays put when the caption wraps */
   /* On a phone the filter is one row that scrolls sideways and fades out where there is more */
   .filter { --fade: linear-gradient(to right, #0000, #000 16px, #000 calc(100% - 40px), #0000); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 6px 40px; scroll-padding-inline: 40px; white-space: nowrap; -webkit-mask: var(--fade); mask: var(--fade); }
   .filter button { flex: none; }
+  .filter button:focus-visible { outline-offset: -2px; } /* the row clips what is drawn outside it */
   /* Labels go above their content */
   .rows, .teach article { grid-template-columns: minmax(0, 1fr); }
   .rows > * { grid-column: 1; }
@@ -353,7 +370,7 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
   .pubs li { grid-template-columns: 3.3rem 1fr; }
   .js .demos:has(.thumbs) figcaption { grid-area: 3 / 1 / auto / -1; }
 }
-@media (max-width: 359px) {
+@media (max-width: 22.4375em) {
   /* The smallest phones: the menu and the five views each stay on one line */
   .top nav { margin-inline: -8px; }
   .top nav a { padding: 0 8px; }
@@ -365,6 +382,8 @@ svg.ov { fill: none; stroke: var(--blue); stroke-width: 2.6; }
 /* Windows high contrast: labels, divider and handle sit on photos and keep their own black and white */
 @media (forced-colors: active) {
   .chip, .bar, .knob, .go::after, .card h2 a::after { forced-color-adjust: none; }
+  .path li::before, .path li:not(:last-child)::after { forced-color-adjust: none; background: CanvasText; }
+  .path li:last-child::before { background: Highlight; box-shadow: 0 0 0 4px Canvas; }
   .go::after, .card h2 a::after { background: LinkText; }
 }
 @media print {

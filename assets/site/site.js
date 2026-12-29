@@ -4,6 +4,12 @@
   const root = document.documentElement;
   const say = (text) => { document.getElementById("say").textContent = text; }; // spoken by screen readers, not shown
 
+  // Where the browser can animate --x itself, the divider is one moving value: the line cannot leave the edge of the drawing
+  try {
+    CSS.registerProperty({ name: "--x", syntax: "<percentage>", inherits: true, initialValue: "0%" });
+    root.classList.add("one");
+  } catch (e) { /* an older browser: the line and the drawing each keep their own transition */ }
+
   // Light and dark
   document.querySelector(".theme").addEventListener("click", () => {
     const now = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -47,13 +53,16 @@
     io.previousElementSibling.style.setProperty("--x", chosen === io.lastElementChild ? "0%" : "100%");
   }));
 
-  // Until a photo has arrived, what is drawn over it stays hidden
-  all(".ba > img:first-child").forEach((img) => {
-    if (img.complete) return;
-    const ba = img.parentElement, arrived = () => ba.classList.remove("wait");
+  // Until the photos of a picture have arrived, what is drawn over it stays hidden, and so does its Input and Output switch
+  all(".ba").forEach((ba) => {
+    const due = new Set(all(":scope > img", ba).filter((img) => !img.complete)); // the photo, and the output where that is a photo too
+    if (!due.size) return;
     ba.classList.add("wait");
-    img.addEventListener("load", arrived, { once: true });
-    img.addEventListener("error", arrived, { once: true });
+    due.forEach((img) => {
+      const arrived = () => { if (due.delete(img) && !due.size) ba.classList.remove("wait"); };
+      img.addEventListener("load", arrived, { once: true });
+      img.addEventListener("error", arrived, { once: true });
+    });
   });
 
   // Input against output on a project page. Left of the divider is the photo, right of it the model output.
@@ -72,8 +81,15 @@
     set(x);
     ranges.forEach((r) => {
       r.addEventListener("input", () => set(+r.value));
-      r.addEventListener("keydown", () => stage.classList.remove("pointer")); // the keyboard is in use: show the focus ring
-      r.addEventListener("blur", () => stage.classList.remove("pointer"));
+      r.addEventListener("keydown", (e) => {
+        stage.classList.remove("pointer"); // the keyboard is in use: show the focus ring
+        // An arrow key goes to the next multiple of 5 from where the divider stands, which after a drag is not where the range input is
+        const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d || e.ctrlKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        set(d > 0 ? Math.floor(x / 5) * 5 + 5 : Math.ceil(x / 5) * 5 - 5);
+      });
+      r.addEventListener("blur", () => { if (document.hasFocus()) stage.classList.remove("pointer"); }); // not when it is the window that loses focus
     });
 
     demos.forEach((demo) => {
@@ -82,7 +98,9 @@
         tap = null;    // where a finger tapped, until the browser confirms that it was a tap
       const at = (e) => { // the divider position that puts it under the pointer, keeping the grip
         const box = ba.getBoundingClientRect();
-        return ((e.clientX + held.grip - box.left) / box.width) * 100;
+        // At both ends the handle is drawn inside the edge: taken there, the line catches up with it over the first pixels of travel
+        const s = Math.sign(held.slack), back = s * Math.min(Math.abs(held.slack), Math.max(0, (e.clientX - held.x) * s));
+        return ((e.clientX + held.grip + back - box.left) / box.width) * 100;
       };
       const drop = () => {
         held = null;
@@ -95,11 +113,12 @@
         if (held && held.id !== e.pointerId) return drop(); // a second finger: a pinch, not the slider
         const box = ba.getBoundingClientRect(), bar = box.left + (x / 100) * box.width;
         const knob = Math.max(box.left + 22, Math.min(box.right - 22, bar)); // the handle is drawn whole at both ends
-        const handle = Math.abs(e.clientX - bar) <= 24 || Math.abs(e.clientX - knob) <= 22; // took hold of the divider: it must not jump
-        const label = handle ? null : e.target.closest(".side"); // a press on "Input" or "Output" shows that side
+        const label = e.target.closest(".side"); // a press on the visible part of "Input" or "Output" shows that side
+        const handle = !label && (Math.abs(e.clientX - bar) <= 24 || Math.abs(e.clientX - knob) <= 22); // took hold of the divider: it must not jump
         held = {
           id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === "touch", moved: false,
           handle, grip: handle ? bar - e.clientX : 0,
+          slack: handle && Math.abs(e.clientX - knob) < Math.abs(e.clientX - bar) ? knob - bar : 0, // took the handle where it is drawn inside the edge
           to: label ? (label.classList.contains("in") ? 100 : 0) : null,
           from: handle ? -Infinity : e.timeStamp, // when the divider set off towards the pointer
         };
@@ -109,7 +128,7 @@
         e.preventDefault();
         stage.classList.add("pointer"); // focus is moved for a mouse: no focus ring
         ba.querySelector("input").focus({ preventScroll: true }); // so the arrow keys work straight after a click
-        if (!handle) set(held.to ?? at(e)); // a press elsewhere on the picture: the divider glides there
+        if (!handle && !label) set(at(e)); // a press elsewhere on the picture: the divider glides there; a label acts on release
       });
       ba.addEventListener("pointermove", (e) => {
         if (!held || held.id !== e.pointerId) return;
@@ -117,9 +136,10 @@
         const dx = Math.abs(e.clientX - held.x), dy = Math.abs(e.clientY - held.y);
         if (!held.moved) {
           // A finger that sets off up or down is scrolling the page, not moving the divider
-          if (held.touch ? dx < 6 || dx <= dy : dx + dy < 2) return;
+          const slop = held.to === null ? 0 : 6; // on a label an unsteady press is still a press
+          if (held.touch ? dx < 6 + slop || dx <= dy : dx + dy < 2 + slop) return;
           held.moved = true;
-          if (held.touch && !held.handle) held.from = e.timeStamp; // under a finger the divider only sets off now
+          if ((held.touch || held.to !== null) && !held.handle) held.from = e.timeStamp; // under a finger, or from a label, the divider only sets off now
         }
         // The handle sticks to the pointer at once. From elsewhere the divider has a quarter of a second to reach the
         // pointer, and every move uses only what is left of it: it arrives without a jump and then sticks.
@@ -131,7 +151,10 @@
       ba.addEventListener("pointerup", (e) => {
         // A tap with a finger is remembered here and acted on when the browser calls it a click,
         // which it does not when the tap only stopped the page from scrolling
-        if (held && held.id === e.pointerId && held.touch && !held.moved && Math.abs(e.clientX - held.x) < 8 && Math.abs(e.clientY - held.y) < 8) tap = held.to ?? at(e);
+        if (!held || held.id !== e.pointerId || held.moved) return;
+        const near = held.to === null ? 8 : 14;
+        if (!held.touch) { if (held.to !== null) set(held.to); } // the mouse was released on a label
+        else if (Math.abs(e.clientX - held.x) < near && Math.abs(e.clientY - held.y) < near) tap = held.to ?? at(e);
       });
       ba.addEventListener("click", () => {
         if (tap !== null) set(tap);

@@ -17,6 +17,16 @@ redirect_from:
     {% for p in cards %}{% include site/card.html p=p %}{% endfor %}
     {% for p in site.data.tools %}{% include site/card.html p=p %}{% endfor %}
   </div>
+  <script>
+    // A topic in the address is applied before the page is first drawn; site.js takes over when it arrives.
+    {
+      const topic = location.hash.slice(1), chips = [...document.querySelectorAll("[data-filter]")];
+      if (chips.some((c) => c.dataset.filter === topic)) {
+        chips.forEach((c) => c.setAttribute("aria-pressed", c.dataset.filter === topic));
+        document.querySelectorAll(".card").forEach((c) => { c.hidden = c.dataset.topic !== topic; });
+      }
+    }
+  </script>
   <p class="note">Detections shown on photos are real outputs of the released models. The classroom scene is an illustration.</p>
   <div class="rows">
     <h2 id="publications">All publications</h2>
@@ -24,4 +34,4 @@ redirect_from:
     {% include site/publist.html papers=papers %}
   </div>
 </div>
-<script src="{{ '/assets/site/scene.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site/scene.js' | relative_url }}" defer onerror="document.documentElement.classList.remove('js')"></script>

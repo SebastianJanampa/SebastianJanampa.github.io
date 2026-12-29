@@ -31,8 +31,11 @@ photo with the model output) and the Input / Output switch on its card. Each fig
   - a second image at `images/projects/<name>-out.jpg`, with `out: "what it shows"` in the figure
 
 With more than one figure, small photos under the slider switch between them.
-A project without figures can show one `picture` (add `picture_w` and `picture_h`, its size in pixels,
-so the page does not move while it loads), or nothing.
+Give all figures of one project the same proportion of `w` to `h`; the page is laid out for the first one.
+
+A project without figures can show one `picture`, or nothing. For a picture add `picture_w` and `picture_h`
+(its size in pixels, so the page does not move while it loads) and `picture_alt` (what it shows). A landscape
+picture works best. For a diagram drawn on white add `picture_fit: contain`, as in `lrx-asd.md`.
 
 Add `stars: <number>` to show a star count. The number refreshes by itself; yours is the fallback until
 GitHub answers.

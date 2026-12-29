@@ -24,6 +24,8 @@
         html.classList.add("js");
         theme();
         addEventListener("pageshow", (e) => { if (e.persisted) theme(); });
+        // A link to a file (the full-size diagram) is not a page: no picture glides there
+        addEventListener("pageswap", (e) => { if (e.viewTransition && /\.\w+$/.test(new URL(e.activation?.entry?.url || location.href).pathname)) e.viewTransition.skipTransition(); });
       }
     </script>
     <link rel="stylesheet" href="{{ '/assets/site/site.css' | relative_url }}">

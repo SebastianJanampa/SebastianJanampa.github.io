@@ -565,11 +565,12 @@
       dragged = false;
     el.addEventListener("pointerdown", (e) => {
       if (e.button || !on()) return; // the main button only
-      grab = { x: e.clientX, from: get(), moved: false };
+      if (grab && grab.id !== e.pointerId) return (grab = null); // a second finger: a pinch, not a turn
+      grab = { id: e.pointerId, x: e.clientX, from: get(), moved: false };
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener("pointermove", (e) => {
-      if (!grab) return;
+      if (!grab || grab.id !== e.pointerId) return;
       if (!e.buttons && e.pointerType === "mouse") return (grab = null); // the release was missed
       const dx = e.clientX - grab.x;
       grab.moved ||= Math.abs(dx) > 4;
@@ -591,8 +592,8 @@
   document.querySelectorAll("[data-scene]").forEach((el) => {
     const r = el.getBoundingClientRect(),
       w = 640,
-      h = Math.round(w * (r.height / r.width || 0.6)),
       hero = el.classList.contains("hero-shot"),
+      h = Math.round(w * (r.height / r.width || (hero ? 9 / 16 : 3 / 4))), // a card hidden by the filter has no size yet
       turnable = hero && el.dataset.scene === "3d",
       pic = turnable ? el.appendChild(document.createElement("div")) : el;
     let turn = -Math.PI / 4;
@@ -602,11 +603,12 @@
         h,
         layer: el.dataset.scene,
         turn,
-        label: hero && r.width >= 480, // on a phone the words would be too small to read
+        label: hero && el.getBoundingClientRect().width >= 480, // on a phone the words would be too small to read
         k: 0.8,
       });
     };
     draw();
+    if (hero) new ResizeObserver(() => draw()).observe(el); // the words come and go with the width, for example when a phone is turned
     if (!turnable) return;
     pic.style.height = "100%";
     pic.setAttribute("role", "img");
@@ -615,7 +617,13 @@
     el.removeAttribute("aria-label");
     el.classList.add("turn");
     const range = el.appendChild(document.createElement("input"));
-    Object.assign(range, { type: "range", min: -85, max: 85, step: 5 });
+    Object.assign(range, {
+      type: "range",
+      min: -85,
+      max: 85,
+      step: 5,
+      autocomplete: "off",
+    }); // or Back could put an old value into it
     range.setAttribute("aria-label", "Turn the 3D classroom");
     const tell = () => {
       const deg = Math.round((turn * 180) / Math.PI);
@@ -635,8 +643,10 @@
       el.classList.add("pointer"); // no focus ring for the mouse
       range.focus({ preventScroll: true });
     });
-    for (const key of ["keydown", "blur"])
-      range.addEventListener(key, () => el.classList.remove("pointer")); // the keyboard is in use: show the focus ring
+    range.addEventListener("keydown", () => el.classList.remove("pointer")); // the keyboard is in use: show the focus ring
+    range.addEventListener("blur", () => {
+      if (document.hasFocus()) el.classList.remove("pointer");
+    }); // not when it is the window that loses focus
     turns(
       el,
       () => true,

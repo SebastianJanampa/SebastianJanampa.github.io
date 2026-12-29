@@ -24,7 +24,7 @@ layout: site
         <span class="side in" aria-hidden="true"><span class="chip">Input</span></span>
         <span class="side out" aria-hidden="true"><span class="chip">Output</span></span>
         <span class="bar"></span><span class="knob"></span>
-        <input type="range" min="0" max="100" step="5" value="50" aria-label="Compare the photo with the model output">
+        <input type="range" min="0" max="100" step="5" value="50" autocomplete="off" aria-label="Compare the photo with the model output">
       </div>
       <figcaption>{{ fig.caption }}</figcaption>
     </figure>
@@ -61,4 +61,4 @@ layout: site
     <p class="next"><a class="go" href="{{ next.url | relative_url }}">{{ next.short | default: next.title }}</a><br>{{ next.summary }}</p>
   </div>
 </article>
-{% if page.scene %}<script src="{{ '/assets/site/scene.js' | relative_url }}" defer></script>{% endif %}
+{% if page.scene %}<script src="{{ '/assets/site/scene.js' | relative_url }}" defer onerror="document.documentElement.classList.remove('js')"></script>{% endif %}
